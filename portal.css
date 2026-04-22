@@ -1,0 +1,711 @@
+#kam-portal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #f8fafc;
+}
+
+#kam-portal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.kam-portal-modal {
+    background: #0b1120;
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+    width: 100%;
+    max-width: 1000px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#kam-portal-overlay.active .kam-portal-modal {
+    transform: none;
+}
+
+.kam-portal-header {
+    padding: 24px 32px;
+    border-bottom: 1px solid #1e293b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0f172a;
+}
+
+.kam-portal-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #f8fafc;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.kam-close-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: #64748b;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    transition: color 0.2s;
+    line-height: 1;
+}
+
+.kam-close-btn:hover {
+    color: #ef4444;
+}
+
+.kam-portal-tabs {
+    display: flex;
+    background: #0f172a;
+    border-bottom: 1px solid #1e293b;
+}
+
+.kam-tab-btn {
+    flex: 1;
+    padding: 16px;
+    background: none;
+    border: none;
+    color: #64748b;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+}
+
+.kam-tab-btn:hover {
+    color: #cbd5e1;
+}
+
+.kam-tab-btn.active {
+    color: #38bdf8;
+    border-bottom-color: #38bdf8;
+}
+
+.kam-portal-content {
+    padding: 32px;
+    overflow-y: auto;
+    flex: 1;
+    background: #0b1120;
+}
+
+.kam-tab-pane {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.kam-tab-pane.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Orders Styling */
+.kam-order-card {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.kam-order-card:hover {
+    transform: translateY(-2px);
+    background: #111827;
+    border-color: #334155;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+.kam-order-info h3 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #f8fafc;
+}
+
+.kam-order-meta {
+    font-size: 14px;
+    color: #94a3b8;
+    margin: 0;
+}
+
+.kam-status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-delivered {
+    background: rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.4);
+}
+
+.status-processing {
+    background: rgba(234, 179, 8, 0.2);
+    color: #facc15;
+    border: 1px solid rgba(234, 179, 8, 0.4);
+}
+
+.status-open {
+    background: rgba(56, 189, 248, 0.2);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+/* Tickets Styling */
+.kam-ticket-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 24px;
+}
+
+@media (max-width: 768px) {
+    .kam-ticket-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.kam-ticket-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.kam-ticket-item {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+    padding: 24px;
+    transition: all 0.2s;
+}
+
+.kam-ticket-item:hover {
+    border-color: #334155;
+    background: #111827;
+}
+
+.kam-ticket-item h4 {
+    margin: 0 0 12px 0;
+    color: #f8fafc;
+    font-size: 16px;
+}
+
+.kam-ticket-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* Form Styling */
+.kam-ticket-form {
+    background: #0f172a;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+}
+
+.kam-ticket-form h3 {
+    margin: 0 0 24px 0;
+    color: #f8fafc;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.kam-form-group {
+    margin-bottom: 20px;
+}
+
+.kam-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #94a3b8;
+}
+
+.kam-input,
+.kam-select,
+.kam-textarea {
+    width: 100%;
+    padding: 12px 16px;
+    background: #0b1120;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    color: #f8fafc;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+}
+
+.kam-input:focus,
+.kam-select:focus,
+.kam-textarea:focus {
+    outline: none;
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+}
+
+.kam-textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.kam-btn-submit {
+    width: 100%;
+    padding: 14px;
+    background: #0ea5e9;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.kam-btn-submit:hover {
+    background: #0284c7;
+}
+
+.kam-btn-submit:active {
+    transform: translateY(2px);
+}
+
+/* Floating Trigger Button */
+.kam-portal-trigger {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%);
+    color: white;
+    padding: 16px 24px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    border: 2px solid #7dd3fc;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(2, 132, 199, 0.5);
+    z-index: 9999;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.kam-portal-trigger:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(2, 132, 199, 0.7);
+}
+
+.kam-glass-empty {
+    text-align: center;
+    padding: 40px;
+    color: #94a3b8;
+    font-style: italic;
+}
+
+/* Subscriptions Styling */
+.kam-sub-layout {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 10px;
+}
+
+@media (max-width: 900px) {
+    .kam-sub-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.kam-sub-card {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.kam-sub-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-color: rgba(56, 189, 248, 0.3);
+}
+
+.kam-sub-card.kam-sub-max {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.9) 0%, rgba(2, 6, 23, 0.9) 100%);
+    border: 1px solid rgba(14, 165, 233, 0.5);
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.2);
+}
+
+.kam-sub-card.kam-sub-premium {
+    border: 1px solid rgba(14, 165, 233, 0.2);
+}
+
+.kam-sub-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: rgba(14, 165, 233, 0.1);
+    color: #0ea5e9;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    border-bottom-left-radius: 12px;
+    border-left: 1px solid rgba(14, 165, 233, 0.3);
+    border-bottom: 1px solid rgba(14, 165, 233, 0.3);
+}
+
+.kam-sub-max .kam-sub-badge {
+    background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+    color: #fff;
+    border: none;
+}
+
+.kam-sub-card h3 {
+    margin: 0 0 15px 0;
+    font-size: 20px;
+    color: #f8fafc;
+}
+
+.kam-sub-max h3 {
+    color: #38bdf8;
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+}
+
+.kam-sub-price {
+    font-size: 32px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.kam-sub-price span {
+    font-size: 14px;
+    color: #94a3b8;
+    font-weight: 400;
+}
+
+.kam-sub-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 25px 0;
+    flex-grow: 1;
+}
+
+.kam-sub-features li {
+    font-size: 13px;
+    color: #cbd5e1;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.kam-feature-disabled {
+    color: #475569 !important;
+    text-decoration: line-through;
+}
+
+.kam-accent {
+    color: #38bdf8;
+    font-size: 14px;
+}
+
+.kam-btn-outline {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.kam-btn-outline:hover {
+    background: #1e293b;
+    border-color: #475569;
+    color: #f8fafc;
+}
+
+.kam-btn-glow {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #38bdf8;
+    box-shadow: 0 0 15px rgba(14, 165, 233, 0.4);
+}
+
+.kam-btn-glow::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: rotate(45deg);
+    animation: buttonGlow 3s infinite linear;
+}
+
+@keyframes buttonGlow {
+    0% {
+        transform: translateX(-100%) rotate(45deg);
+    }
+
+    100% {
+        transform: translateX(100%) rotate(45deg);
+    }
+}
+
+/* Account & Info Styling */
+.kam-account-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 768px) {
+    .kam-account-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.kam-profile-card {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+    padding: 24px;
+    transition: all 0.2s;
+}
+
+.kam-profile-card:hover {
+    border-color: #334155;
+}
+
+.kam-profile-card h3 {
+    margin: 0 0 20px 0;
+    color: #f8fafc;
+    font-size: 18px;
+    font-weight: 600;
+    border-bottom: 1px solid #1e293b;
+    padding-bottom: 12px;
+}
+
+.kam-profile-detail {
+    margin-bottom: 12px;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.kam-profile-detail .kam-lbl {
+    color: #64748b;
+    font-weight: 500;
+}
+
+.kam-profile-detail .kam-val {
+    color: #f8fafc;
+}
+
+/* Standard Access Support Neon Green Theme */
+.kam-sub-standard {
+    border-color: #4ade80 !important;
+    box-shadow: 0 0 15px rgba(74, 222, 128, 0.2);
+}
+
+.kam-sub-standard h3 {
+    color: #4ade80 !important;
+    text-shadow: 0 0 10px rgba(74, 222, 128, 0.4);
+}
+
+.kam-sub-standard .kam-btn-outline {
+    border-color: #4ade80 !important;
+    color: #4ade80 !important;
+}
+
+.kam-sub-standard .kam-btn-outline:hover {
+    background: rgba(74, 222, 128, 0.1) !important;
+    box-shadow: 0 0 10px rgba(74, 222, 128, 0.3) !important;
+}
+
+/* Max Power Subscription Neon Purple Overrides */
+body.kam-max-power-active {
+    --kam-primary: #a855f7 !important;
+    --kam-primary-hover: #9333ea !important;
+    --kam-primary-light: #c084fc !important;
+    --kam-primary-fade: rgba(192, 132, 252, 0.2) !important;
+    --kam-primary-glow: rgba(192, 132, 252, 0.5) !important;
+}
+
+body.kam-max-power-active .kam-portal-header h2,
+body.kam-max-power-active .kam-profile-card h3,
+body.kam-max-power-active .kam-ticket-form h3,
+body.kam-max-power-active .kam-sub-max h3,
+body.kam-max-power-active .kam-tab-btn.active,
+body.kam-max-power-active .kam-accent {
+    color: #c084fc !important;
+}
+
+body.kam-max-power-active .kam-portal-header h2,
+body.kam-max-power-active .kam-sub-max h3 {
+    text-shadow: 0 0 10px rgba(192, 132, 252, 0.5) !important;
+}
+
+body.kam-max-power-active .kam-tab-btn.active {
+    border-bottom-color: #c084fc !important;
+    background: rgba(192, 132, 252, 0.1) !important;
+}
+
+body.kam-max-power-active .kam-portal-modal,
+body.kam-max-power-active .kam-sub-card.kam-sub-max,
+body.kam-max-power-active .kam-btn-glow {
+    border-color: #c084fc !important;
+    box-shadow: 0 0 20px rgba(192, 132, 252, 0.3) !important;
+}
+
+body.kam-max-power-active .kam-portal-header,
+body.kam-max-power-active .kam-profile-card h3 {
+    border-bottom-color: rgba(192, 132, 252, 0.3) !important;
+}
+
+body.kam-max-power-active .kam-portal-trigger {
+    border-color: #c084fc !important;
+    box-shadow: 0 10px 25px rgba(192, 132, 252, 0.3) !important;
+    background: linear-gradient(135deg, #9333ea 0%, #581c87 100%) !important;
+    color: white !important;
+}
+
+body.kam-max-power-active .kam-portal-trigger:hover {
+    box-shadow: 0 15px 30px rgba(192, 132, 252, 0.5) !important;
+}
+
+body.kam-max-power-active .kam-btn-submit {
+    background: #a855f7 !important;
+}
+
+body.kam-max-power-active .kam-btn-submit:hover {
+    background: #9333ea !important;
+}
+
+body.kam-max-power-active .kam-sub-badge {
+    background: rgba(192, 132, 252, 0.1) !important;
+    color: #c084fc !important;
+    border-color: rgba(192, 132, 252, 0.3) !important;
+}
+
+body.kam-max-power-active .kam-sub-max .kam-sub-badge {
+    background: linear-gradient(90deg, #a855f7, #c084fc) !important;
+    color: #fff !important;
+    border: none !important;
+}
+
+body.kam-max-power-active .status-open {
+    background: rgba(192, 132, 252, 0.2) !important;
+    color: #c084fc !important;
+    border-color: rgba(192, 132, 252, 0.4) !important;
+}
+
+/* Aggressively override main page blue colors to purple */
+html.kam-max-power-active body .text-biometric-blue,
+html.kam-max-power-active body .text-sky-400,
+html.kam-max-power-active body .text-cyan-400,
+html.kam-max-power-active body h1,
+html.kam-max-power-active body h2,
+html.kam-max-power-active body h3,
+html.kam-max-power-active body a {
+    color: #c084fc !important;
+}
+
+html.kam-max-power-active body [style*="color: #38bdf8"],
+html.kam-max-power-active body [style*="color: #0088ff"],
+html.kam-max-power-active body [style*="color: #0ea5e9"] {
+    color: #c084fc !important;
+}
+
+/* Specifically for the main site banner and borders */
+html.kam-max-power-active body div[style*="background-color: #0088ff"] {
+    background-color: #9333ea !important;
+}
+
+html.kam-max-power-active body .border-biometric-blue,
+html.kam-max-power-active body .border-cyan-500\/30 {
+    border-color: rgba(192, 132, 252, 0.3) !important;
+}
+
+html.kam-max-power-active body .bg-biometric-blue\/20,
+html.kam-max-power-active body .bg-cyan-500\/20 {
+    background-color: rgba(192, 132, 252, 0.2) !important;
+}
+
+html.kam-max-power-active body .bg-biometric-blue,
+html.kam-max-power-active body .bg-cyan-400 {
+    background-color: #c084fc !important;
+}
+
+html.kam-max-power-active body .from-biometric-blue {
+    --tw-gradient-from: #c084fc var(--tw-gradient-from-position) !important;
+    --tw-gradient-to: rgb(192 132 252 / 0) var(--tw-gradient-to-position) !important;
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+html.kam-max-power-active body .to-biometric-blue {
+    --tw-gradient-to: #c084fc var(--tw-gradient-to-position) !important;
+}
+
+html.kam-max-power-active body .shadow-\[0_0_20px_rgba\(0\,240\,255\,0\.3\)\] {
+    --tw-shadow: 0 0 20px rgba(192, 132, 252, .3) !important;
+    --tw-shadow-colored: 0 0 20px var(--tw-shadow-color) !important;
+    box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow) !important;
+}
